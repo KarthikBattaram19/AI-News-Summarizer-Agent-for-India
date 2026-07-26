@@ -1,0 +1,119 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "name": "Enhanced Mermaid Diagrams",
+  "version": "1.0.0",
+  "description": "A reusable Mermaid styling library for producing extraordinary, easy-to-read diagrams: classified & colour-coded boxes, high-contrast typography, and crisp BLACK lines/arrows. Copy the relevant snippets/templates into any '```mermaid' code block whenever needed.",
+  "howToUse": [
+    "1. Pick a template from 'templates' (flowchart / sequence / state / classDiagram / erDiagram / mindmap).",
+    "2. Paste it inside a fenced mermaid block: ```mermaid ... ```.",
+    "3. Replace the sample nodes/edges with your own.",
+    "4. Keep the 'init' directive on the first line for consistent fonts & spacing.",
+    "5. Assign nodes to a colour class using 'class NODE_ID className;' (see 'palette').",
+    "6. Arrows/lines default to solid BLACK via the provided 'linkStyle default' line.",
+    "7. For best readability, prefer 4-8 nodes per subgraph and short labels with an emoji prefix."
+  ],
+  "designPrinciples": [
+    "Classified boxes: every node belongs to a semantic colour class (source, process, ai, store, decision, success, warning, client).",
+    "High contrast: dark vibrant fills with white text, or light tints with dark text.",
+    "Black connectors: all lines and arrows are pure black (#000000) with 2.5-3px width for clarity.",
+    "Readable typography: 15px sans-serif, generous node & rank spacing.",
+    "Simplicity: short labels, emoji cues, one idea per node, logical left-to-right or top-down flow."
+  ],
+
+  "init": {
+    "description": "Paste this as the FIRST line inside any mermaid block for consistent, readable rendering.",
+    "directive": "%%{init: {'theme':'base','themeVariables':{'fontFamily':'Segoe UI, Roboto, Helvetica, Arial, sans-serif','fontSize':'15px','primaryColor':'#E3F2FD','primaryTextColor':'#0D1B2A','primaryBorderColor':'#0D47A1','lineColor':'#000000','textColor':'#0D1B2A','clusterBkg':'#F8FAFC','clusterBorder':'#334155','edgeLabelBackground':'#FFFFFF','tertiaryColor':'#FFFFFF'},'flowchart':{'curve':'basis','nodeSpacing':55,'rankSpacing':70,'padding':14,'htmlLabels':true},'sequence':{'diagramMarginX':40,'diagramMarginY':20,'boxMargin':12,'noteMargin':12,'messageAlign':'center','mirrorActors':false}}}%%"
+  },
+
+  "palette": {
+    "description": "Semantic colour classes. Add these classDef lines at the end of a flowchart/state diagram, then assign nodes with 'class ID className;'. Fills are vibrant with white text for maximum contrast.",
+    "classDefs": {
+      "source":   "classDef source   fill:#E64A19,stroke:#000000,stroke-width:2.5px,color:#FFFFFF,rx:8,ry:8;",
+      "process":  "classDef process  fill:#1565C0,stroke:#000000,stroke-width:2.5px,color:#FFFFFF,rx:8,ry:8;",
+      "ai":       "classDef ai       fill:#6A1B9A,stroke:#000000,stroke-width:2.5px,color:#FFFFFF,rx:8,ry:8;",
+      "store":    "classDef store    fill:#2E7D32,stroke:#000000,stroke-width:2.5px,color:#FFFFFF,rx:8,ry:8;",
+      "decision": "classDef decision fill:#F9A825,stroke:#000000,stroke-width:2.5px,color:#1A1A1A;",
+      "success":  "classDef success  fill:#1B5E20,stroke:#000000,stroke-width:2.5px,color:#FFFFFF,rx:8,ry:8;",
+      "warning":  "classDef warning  fill:#C62828,stroke:#000000,stroke-width:2.5px,color:#FFFFFF,rx:8,ry:8;",
+      "config":   "classDef config   fill:#37474F,stroke:#000000,stroke-width:2.5px,color:#FFFFFF,rx:8,ry:8;",
+      "client":   "classDef client   fill:#283593,stroke:#000000,stroke-width:2.5px,color:#FFFFFF,rx:8,ry:8;",
+      "neutral":  "classDef neutral  fill:#ECEFF1,stroke:#000000,stroke-width:2px,color:#263238,rx:8,ry:8;"
+    },
+    "subgraphTints": {
+      "description": "Light background tints for subgraphs; match a subgraph to the colour family of the nodes it contains. Usage: 'style SubgraphId fill:...;'",
+      "sourceTint":  "style Sources  fill:#FBE9E7,stroke:#E64A19,stroke-width:2px,color:#BF360C;",
+      "processTint": "style Agent    fill:#E3F2FD,stroke:#1565C0,stroke-width:2px,color:#0D47A1;",
+      "storeTint":   "style Backend  fill:#E8F5E9,stroke:#2E7D32,stroke-width:2px,color:#1B5E20;",
+      "clientTint":  "style Frontend fill:#EDE7F6,stroke:#5E35B1,stroke-width:2px,color:#4527A0;"
+    }
+  },
+
+  "linkStyle": {
+    "description": "Force all connectors to pure black and highly visible. Place after nodes/edges are declared.",
+    "solidBlack": "linkStyle default stroke:#000000,stroke-width:2.5px;",
+    "thickBlack": "linkStyle default stroke:#000000,stroke-width:3px;"
+  },
+
+  "sequenceThemeVariables": {
+    "description": "themeVariables tuned for sequence diagrams (black signal lines, readable notes/actors). Merge into the init directive when drawing sequence diagrams.",
+    "actorBkg": "#1A237E",
+    "actorTextColor": "#FFFFFF",
+    "actorLineColor": "#000000",
+    "signalColor": "#000000",
+    "signalTextColor": "#0D1B2A",
+    "activationBkgColor": "#BBDEFB",
+    "activationBorderColor": "#000000",
+    "noteBkgColor": "#FFF9C4",
+    "noteTextColor": "#37474F",
+    "noteBorderColor": "#000000",
+    "labelBoxBkgColor": "#E8EAF6",
+    "labelBoxBorderColor": "#000000",
+    "labelTextColor": "#1A237E",
+    "loopTextColor": "#1A237E"
+  },
+
+  "templates": {
+    "flowchart": "%%{init: {'theme':'base','themeVariables':{'fontFamily':'Segoe UI, Roboto, Arial, sans-serif','fontSize':'15px','lineColor':'#000000','textColor':'#0D1B2A'},'flowchart':{'curve':'basis','nodeSpacing':55,'rankSpacing':70}}}%%\nflowchart LR\n  subgraph Sources[\"\\ud83d\\udcf0  Inputs\"]\n    direction TB\n    S1([\"Source A\"])\n    S2([\"Source B\"])\n  end\n\n  subgraph Agent[\"\\ud83e\\udd16  Pipeline\"]\n    direction LR\n    F[\"\\u2b07\\ufe0f Fetch\"]\n    P[\"\\ud83e\\uddf9 Process\"]\n    AI[\"\\ud83e\\udde0 AI\"]\n    OUT[\"\\ud83d\\ude80 Publish\"]\n  end\n\n  STORE[(\"\\ud83d\\udcbe Store\")]\n\n  S1 & S2 ==> F ==> P ==> AI ==> OUT ==> STORE\n\n  classDef source   fill:#E64A19,stroke:#000000,stroke-width:2.5px,color:#FFFFFF;\n  classDef process  fill:#1565C0,stroke:#000000,stroke-width:2.5px,color:#FFFFFF;\n  classDef ai       fill:#6A1B9A,stroke:#000000,stroke-width:2.5px,color:#FFFFFF;\n  classDef store    fill:#2E7D32,stroke:#000000,stroke-width:2.5px,color:#FFFFFF;\n\n  class S1,S2 source;\n  class F,P,OUT process;\n  class AI ai;\n  class STORE store;\n\n  style Sources fill:#FBE9E7,stroke:#E64A19,stroke-width:2px,color:#BF360C;\n  style Agent   fill:#E3F2FD,stroke:#1565C0,stroke-width:2px,color:#0D47A1;\n\n  linkStyle default stroke:#000000,stroke-width:2.5px;",
+
+    "flowchartDecision": "%%{init: {'theme':'base','themeVariables':{'fontFamily':'Segoe UI, Roboto, Arial, sans-serif','fontSize':'15px','lineColor':'#000000'},'flowchart':{'curve':'basis','nodeSpacing':55,'rankSpacing':70}}}%%\nflowchart TD\n  A[\"\\u2699\\ufe0f Start\"] ==> B{\"Valid?\"}\n  B -- \"\\u2705 yes\" --> C[\"\\ud83e\\udde9 Process\"]\n  B -- \"\\u274c no\" --> D[\"\\u26a0\\ufe0f Handle error\"]\n  C ==> E([\"\\u2705 Done\"])\n\n  classDef process  fill:#1565C0,stroke:#000000,stroke-width:2.5px,color:#FFFFFF;\n  classDef decision fill:#F9A825,stroke:#000000,stroke-width:2.5px,color:#1A1A1A;\n  classDef success  fill:#1B5E20,stroke:#000000,stroke-width:2.5px,color:#FFFFFF;\n  classDef warning  fill:#C62828,stroke:#000000,stroke-width:2.5px,color:#FFFFFF;\n\n  class A,C process;\n  class B decision;\n  class E success;\n  class D warning;\n\n  linkStyle default stroke:#000000,stroke-width:2.5px;",
+
+    "sequence": "%%{init: {'theme':'base','themeVariables':{'fontFamily':'Segoe UI, Roboto, Arial, sans-serif','fontSize':'15px','actorBkg':'#1A237E','actorTextColor':'#FFFFFF','actorLineColor':'#000000','signalColor':'#000000','signalTextColor':'#0D1B2A','activationBkgColor':'#BBDEFB','activationBorderColor':'#000000','noteBkgColor':'#FFF9C4','noteBorderColor':'#000000','noteTextColor':'#37474F'}}}%%\nsequenceDiagram\n  autonumber\n  participant U as \\ud83d\\udc64 User\n  participant API as \\ud83d\\udd0c API\n  participant DB as \\ud83d\\udcbe Store\n\n  rect rgb(187, 222, 251)\n  note over U,API: \\ud83d\\udd35 REQUEST\n  U->>+API: GET /resource\n  end\n\n  rect rgb(200, 230, 201)\n  note over API,DB: \\ud83d\\udfe2 FETCH\n  API->>+DB: query\n  DB-->>-API: rows\n  end\n\n  API-->>-U: 200 OK + JSON",
+
+    "state": "%%{init: {'theme':'base','themeVariables':{'fontFamily':'Segoe UI, Roboto, Arial, sans-serif','fontSize':'15px','lineColor':'#000000'}}}%%\nstateDiagram-v2\n  direction LR\n  [*] --> IDLE\n  IDLE      --> WORKING : start\n  WORKING   --> SUCCESS : ok\n  WORKING   --> FAILED  : error\n  SUCCESS   --> [*]\n  FAILED    --> IDLE    : reset\n\n  classDef idle    fill:#ECEFF1,stroke:#000000,stroke-width:2px,color:#263238;\n  classDef working fill:#1565C0,stroke:#000000,stroke-width:2.5px,color:#FFFFFF;\n  classDef ok      fill:#1B5E20,stroke:#000000,stroke-width:2.5px,color:#FFFFFF;\n  classDef bad     fill:#C62828,stroke:#000000,stroke-width:2.5px,color:#FFFFFF;\n\n  class IDLE idle;\n  class WORKING working;\n  class SUCCESS ok;\n  class FAILED bad;",
+
+    "classDiagram": "%%{init: {'theme':'base','themeVariables':{'fontFamily':'Segoe UI, Roboto, Arial, sans-serif','fontSize':'15px','lineColor':'#000000'}}}%%\nclassDiagram\n  direction LR\n  class Service {\n    +id: string\n    +run() void\n  }\n  class Repository {\n    +save(x) void\n    +findLatest() Item\n  }\n  Service --> Repository : uses\n\n  style Service fill:#1565C0,stroke:#000000,stroke-width:2.5px,color:#FFFFFF\n  style Repository fill:#2E7D32,stroke:#000000,stroke-width:2.5px,color:#FFFFFF",
+
+    "erDiagram": "%%{init: {'theme':'base','themeVariables':{'fontFamily':'Segoe UI, Roboto, Arial, sans-serif','fontSize':'15px','lineColor':'#000000'}}}%%\nerDiagram\n  BRIEFING ||--o{ CATEGORY : contains\n  CATEGORY ||--o{ SUMMARY : has\n  SUMMARY  ||--o{ SOURCE : cites\n  BRIEFING {\n    string runId\n    datetime generatedAt\n  }\n  CATEGORY {\n    string id\n    string name\n  }",
+
+    "mindmap": "%%{init: {'theme':'base','themeVariables':{'fontFamily':'Segoe UI, Roboto, Arial, sans-serif','fontSize':'15px'}}}%%\nmindmap\n  root((\\ud83d\\udcf0 Topic))\n    Inputs\n      Source A\n      Source B\n    Pipeline\n      Fetch\n      Process\n      AI\n    Output\n      Store\n      Website"
+  },
+
+  "quickReference": {
+    "nodeShapes": {
+      "rectangle": "A[\"Label\"]",
+      "roundedStadium": "A([\"Label\"])",
+      "database": "A[(\"Label\")]",
+      "decision": "A{\"Label?\"}",
+      "circle": "A((\"Label\"))"
+    },
+    "edges": {
+      "thickArrow": "A ==> B",
+      "thinArrow": "A --> B",
+      "dotted": "A -. \"label\" .-> B",
+      "labelled": "A ==>|\"label\"| B",
+      "fanOut": "A & B & C ==> D"
+    },
+    "colorHexReference": {
+      "orangeSource": "#E64A19",
+      "blueProcess": "#1565C0",
+      "purpleAI": "#6A1B9A",
+      "greenStore": "#2E7D32",
+      "amberDecision": "#F9A825",
+      "deepGreenSuccess": "#1B5E20",
+      "redWarning": "#C62828",
+      "slateConfig": "#37474F",
+      "indigoClient": "#283593",
+      "black": "#000000"
+    }
+  }
+}
